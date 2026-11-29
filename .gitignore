@@ -10,3 +10,6 @@ Thumbs.db
 vendor/
 node_modules/
 backups/
+
+# Build estático de GitHub Pages
+dist/

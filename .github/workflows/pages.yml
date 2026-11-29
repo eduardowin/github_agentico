@@ -1,0 +1,61 @@
+# Publica la landing estática en GitHub Pages.
+#
+# Configuración (una sola vez):
+#   Settings → Pages → Build and deployment → Source: "GitHub Actions"
+#   Opcional: Settings → Secrets and variables → Actions → Variables
+#     LOGIN_URL  URL del login real (p. ej. https://app.midominio.com/login)
+#     APP_NAME   Nombre del producto (por defecto "Orbita")
+name: Publicar landing en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'views/**'
+      - 'public/assets/**'
+      - 'src/helpers.php'
+      - 'bin/build-static.php'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@v4
+
+      - name: Generar landing estática
+        env:
+          LOGIN_URL: ${{ vars.LOGIN_URL }}
+          APP_NAME: ${{ vars.APP_NAME }}
+        run: php bin/build-static.php dist
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+
+      - name: Subir artefacto
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Desplegar en Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
