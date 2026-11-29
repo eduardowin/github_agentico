@@ -190,3 +190,19 @@ code { background: var(--bg-alt); border: 1px solid var(--border); border-radius
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* Carrusel de profesionales: todas las diapositivas comparten el mismo tamaño */
+.carousel { position: relative; width: min(100%, 320px); margin: 2rem auto 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: var(--bg); }
+.carousel-track { display: flex; transition: transform .5s ease; }
+.carousel-slide { flex: 0 0 100%; margin: 0; position: relative; aspect-ratio: 4 / 5; }
+.carousel-slide img { width: 100%; height: 100%; object-fit: cover; }
+.carousel-slide figcaption { position: absolute; inset: auto 0 0 0; padding: 2.5rem 1rem 2.2rem; color: #fff; background: linear-gradient(transparent, rgba(15, 23, 42, .8)); display: flex; flex-direction: column; }
+.carousel-slide figcaption span { font-size: .9rem; opacity: .85; }
+.carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .85); color: var(--text); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.carousel-prev { left: .5rem; }
+.carousel-next { right: .5rem; }
+.carousel-dots { position: absolute; bottom: .7rem; left: 0; right: 0; display: flex; justify-content: center; gap: .4rem; }
+.carousel-dot { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .5); cursor: pointer; }
+.carousel-dot[aria-current="true"] { background: #fff; }
+.carousel-note { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 1rem; }
+@media (prefers-reduced-motion: reduce) { .carousel-track { transition: none; } }

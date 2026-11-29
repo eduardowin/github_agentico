@@ -7,6 +7,7 @@
         <nav id="nav-links" class="nav-links">
             <a href="#funciones">Funciones</a>
             <a href="#como-funciona">Cómo funciona</a>
+            <a href="#profesionales">Profesionales</a>
             <a href="#precios">Precios</a>
             <a href="/login" class="btn btn-primary btn-sm">Iniciar sesión</a>
         </nav>
@@ -87,6 +88,41 @@
                 <li><span>2</span><h3>Añade proyectos</h3><p>Divide el trabajo en tareas y asigna responsables.</p></li>
                 <li><span>3</span><h3>Avanza cada día</h3><p>Tu página de inicio te muestra lo que importa hoy.</p></li>
             </ol>
+        </div>
+    </section>
+
+    <section id="profesionales" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Profesionales que ya confían en nosotros</h2>
+            <p class="section-sub">Equipos de todo tipo organizan su trabajo con <?= e(APP_NAME) ?>.</p>
+            <div class="carousel" data-carousel data-interval="3000" role="region" aria-roledescription="carrusel" aria-label="Profesionales">
+                <div class="carousel-track">
+                    <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 5">
+                        <img src="/assets/img/profesionales/profesional-1.svg" width="400" height="500" alt="Retrato de Laura Méndez, directora de proyectos (imagen generada por IA)">
+                        <figcaption><b>Laura Méndez</b><span>Directora de proyectos</span></figcaption>
+                    </figure>
+                    <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 5">
+                        <img src="/assets/img/profesionales/profesional-2.svg" width="400" height="500" alt="Retrato de Carlos Ortega, líder de ingeniería (imagen generada por IA)" loading="lazy">
+                        <figcaption><b>Carlos Ortega</b><span>Líder de ingeniería</span></figcaption>
+                    </figure>
+                    <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 5">
+                        <img src="/assets/img/profesionales/profesional-3.svg" width="400" height="500" alt="Retrato de Amara Diallo, diseñadora de producto (imagen generada por IA)" loading="lazy">
+                        <figcaption><b>Amara Diallo</b><span>Diseñadora de producto</span></figcaption>
+                    </figure>
+                    <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="4 de 5">
+                        <img src="/assets/img/profesionales/profesional-4.svg" width="400" height="500" alt="Retrato de Sofía Ríos, analista de operaciones (imagen generada por IA)" loading="lazy">
+                        <figcaption><b>Sofía Ríos</b><span>Analista de operaciones</span></figcaption>
+                    </figure>
+                    <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="5 de 5">
+                        <img src="/assets/img/profesionales/profesional-5.svg" width="400" height="500" alt="Retrato de Mateo Vargas, consultor de negocio (imagen generada por IA)" loading="lazy">
+                        <figcaption><b>Mateo Vargas</b><span>Consultor de negocio</span></figcaption>
+                    </figure>
+                </div>
+                <button type="button" class="carousel-btn carousel-prev" aria-label="Anterior">‹</button>
+                <button type="button" class="carousel-btn carousel-next" aria-label="Siguiente">›</button>
+                <div class="carousel-dots"><button type="button" class="carousel-dot" aria-label="Ir a la diapositiva 1"></button><button type="button" class="carousel-dot" aria-label="Ir a la diapositiva 2"></button><button type="button" class="carousel-dot" aria-label="Ir a la diapositiva 3"></button><button type="button" class="carousel-dot" aria-label="Ir a la diapositiva 4"></button><button type="button" class="carousel-dot" aria-label="Ir a la diapositiva 5"></button></div>
+            </div>
+            <p class="carousel-note">Las personas mostradas son imágenes generadas por inteligencia artificial.</p>
         </div>
     </section>
 
