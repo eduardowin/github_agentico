@@ -52,7 +52,7 @@
 
     <section id="funciones" class="section">
         <div class="container">
-            <h2 class="section-title">Lo justo para trabajar mejor</h2>
+            <h2 class="section-title">La mejor forma de trabajar juntos</h2>
             <p class="section-sub">Sin menús infinitos ni configuraciones eternas.</p>
             <div class="features">
                 <article class="feature">
