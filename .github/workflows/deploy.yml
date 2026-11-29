@@ -1,0 +1,53 @@
+# Despliegue manual a Hetzner desde la pestaña "Actions" de GitHub.
+#
+# Configuración en GitHub → Settings → Secrets and variables → Actions:
+#   Variables: SSH_HOST (IP del servidor), SSH_USER (deploy)
+#   Secrets:   SSH_PRIVATE_KEY (clave privada exclusiva para desplegar)
+#              SSH_KNOWN_HOSTS (salida de: ssh-keyscan -t ed25519 IP_DEL_SERVIDOR)
+name: Desplegar en Hetzner
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@v4
+
+      - name: Comprobar sintaxis PHP
+        run: |
+          set -euo pipefail
+          find public src views bin -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Preparar SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Desplegar
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_USER: ${{ vars.SSH_USER }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            "$SSH_USER@$SSH_HOST" 'cd /opt/app && bash scripts/deploy.sh'
+
+      - name: Retirar clave
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
