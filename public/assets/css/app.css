@@ -93,6 +93,14 @@ code { background: var(--bg-alt); border: 1px solid var(--border); border-radius
 .feature h3 { font-size: 1.1rem; }
 .feature p { color: var(--muted); margin: 0; }
 
+/* Quiénes somos */
+.about-text { max-width: 720px; margin: 0 auto 2.5rem; text-align: center; color: var(--muted); }
+.about-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0 0 2.5rem; }
+.about-stat { display: flex; flex-direction: column-reverse; padding: 1.25rem; text-align: center; background: var(--primary-soft); border-radius: var(--radius); }
+.about-stat dt { color: var(--muted); font-size: .9rem; }
+.about-stat dd { margin: 0; font-size: 2.2rem; font-weight: 800; color: var(--primary); }
+.about-values { grid-template-columns: repeat(3, 1fr); }
+
 .steps { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; text-align: center; }
 .steps span { display: inline-grid; place-items: center; width: 48px; height: 48px; margin-bottom: 1rem; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 800; font-size: 1.2rem; }
 .steps p { color: var(--muted); }
@@ -171,7 +179,7 @@ code { background: var(--bg-alt); border: 1px solid var(--border); border-radius
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .hero-grid, .dash-grid { grid-template-columns: 1fr; }
-  .features, .stats { grid-template-columns: repeat(2, 1fr); }
+  .features, .stats, .about-stats { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 720px) {
   .nav-toggle { display: block; }
