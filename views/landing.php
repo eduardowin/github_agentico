@@ -8,6 +8,7 @@
             <a href="#funciones">Funciones</a>
             <a href="#como-funciona">Cómo funciona</a>
             <a href="#profesionales">Profesionales</a>
+            <a href="#quienes-somos">Quiénes somos</a>
             <a href="#precios">Precios</a>
             <a href="/login" class="btn btn-primary btn-sm">Iniciar sesión</a>
         </nav>
@@ -126,6 +127,38 @@
         </div>
     </section>
 
+    <section id="quienes-somos" class="section">
+        <div class="container">
+            <h2 class="section-title">Quiénes somos</h2>
+            <p class="section-sub">Un equipo que cree que organizarse no debería ser complicado.</p>
+            <p class="about-text">Nacimos para ayudar a equipos pequeños a dejar atrás los correos y las hojas de cálculo. Llevamos más de una década acompañando a profesionales y empresas para que cada proyecto avance con claridad, plazos realistas y responsables definidos.</p>
+            <!-- Cifras de ejemplo (proyecto de demostración): edítalas aquí -->
+            <dl class="about-stats">
+                <div class="about-stat"><dt>Años de experiencia</dt><dd>10+</dd></div>
+                <div class="about-stat"><dt>Equipos activos</dt><dd>500+</dd></div>
+                <div class="about-stat"><dt>Proyectos gestionados</dt><dd>12.000+</dd></div>
+                <div class="about-stat"><dt>Clientes satisfechos</dt><dd>98 %</dd></div>
+            </dl>
+            <div class="features about-values">
+                <article class="feature">
+                    <div class="feature-icon">◎</div>
+                    <h3>Claridad</h3>
+                    <p>Herramientas simples que muestran lo importante sin ruido.</p>
+                </article>
+                <article class="feature">
+                    <div class="feature-icon">♥</div>
+                    <h3>Cercanía</h3>
+                    <p>Hablamos contigo, escuchamos a tu equipo y mejoramos a su ritmo.</p>
+                </article>
+                <article class="feature">
+                    <div class="feature-icon">⚿</div>
+                    <h3>Seguridad</h3>
+                    <p>Cuidamos tus datos como si fueran nuestros.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <section id="precios" class="section">
         <div class="container">
             <h2 class="section-title">Precios simples</h2>
@@ -159,6 +192,6 @@
 <footer class="site-footer">
     <div class="container footer-inner">
         <p>© <?= date('Y') ?> <?= e(APP_NAME) ?>. Proyecto de demostración.</p>
-        <nav><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="/login">Acceso</a></nav>
+        <nav><a href="#funciones">Funciones</a><a href="#quienes-somos">Quiénes somos</a><a href="#precios">Precios</a><a href="/login">Acceso</a></nav>
     </div>
 </footer>
